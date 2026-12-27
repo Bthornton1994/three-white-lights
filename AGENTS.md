@@ -131,3 +131,16 @@ Automated proof does not replace human playtesting where feel, pacing, clarity, 
 ## Agent-native tooling
 
 When a task involves a CLI, MCP server, API connector, generated adapter, external integration, or agent skill, read .claude/skills/agent-native-tooling/SKILL.md before selecting or enabling it. That skill is review guidance only. It does not override VISION.md, docs/GDD.md, CLAUDE.md, or repository release rules, and it does not authorize installs, credentials, external actions, merges, deployments, or changes to player state.
+
+## Adversarial Audit & Quantified Win-Hunt Protocol
+
+Applies to: slop audits, performance/cost hunts, CI speedups, and tool-call or compute optimization passes.
+
+1. **Baseline first ("no number, no theory").** Record wall time, memory/CPU, query count, or failure rate before proposing any change.
+2. **Devil's-advocate gate.** Before deleting code or shipping an optimization, a second agent MUST try to disprove the finding — checking dynamic imports, config, entry points, build scripts, forks, and stress conditions (huge accounts, slow networks, dropped connections). Only surviving items proceed.
+3. **Isolated PR with mandatory 3-field header.** Put each surviving win in its own small worktree/PR with this header at the top of the PR description:
+   - **Immediate delta:** `<before> -> <after>` (`% reduction`)
+   - **Projected 30-day savings:** `<time / $ estimate>`
+   - **Merge risk:** `low | medium | high` (if `medium` or `high`, run a follow-up pass to de-risk before review)
+4. **Stop rule.** Halt after two consecutive audit rounds yield no worthwhile low-risk wins.
+5. **Approval rule.** Never auto-merge (especially billing, auth, migrations, or data deletion). All merges await Bryant's explicit approval.
